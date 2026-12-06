@@ -6,9 +6,19 @@ import tempfile
 import unittest
 import uuid
 
+import yaml
 from megalinter import config, linter_factory, utils
 
 NO_GO_MODULE_ERROR = "[GO_GOLANGCI_LINT_ERROR_NO_GO_MODULE]"
+
+# Linters enabled by golangci-lint when a configuration does not set linters.default
+GOLANGCI_LINT_STANDARD_LINTERS = [
+    "errcheck",
+    "govet",
+    "ineffassign",
+    "staticcheck",
+    "unused",
+]
 
 
 class GoDescriptorTest(unittest.TestCase):
@@ -103,3 +113,14 @@ class GoDescriptorTest(unittest.TestCase):
         return_code, stdout = self._apply_common_linter_errors(1, output)
         self.assertEqual(return_code, 1)
         self.assertEqual(stdout, output)
+
+    def test_golangci_lint_default_config_keeps_standard_linters(self):
+        default_config_file = os.path.join(
+            utils.get_default_rules_location(), ".golangci.yml"
+        )
+        with open(default_config_file, "r", encoding="utf-8") as f:
+            default_config = yaml.safe_load(f)
+
+        self.assertEqual(default_config["linters"]["default"], "none")
+        for linter_name in GOLANGCI_LINT_STANDARD_LINTERS:
+            self.assertIn(linter_name, default_config["linters"]["enable"])

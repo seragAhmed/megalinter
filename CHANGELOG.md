@@ -234,6 +234,7 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - Native mode: the **Salesforce Code Analyzer** linters (`SALESFORCE_CODE_ANALYZER_*`) can be installed again, with **@salesforce/cli 2.161.16**: the dependencies of 2.160.6 were rejected by `npm ci`
   - **zizmor** is upgraded to **1.33.1**: workflows that call a reusable workflow of the same repository with the **`uses: $/...`** syntax no longer stop the whole zizmor audit with `fatal: no audit was performed`. Fixes [#9651](https://github.com/oxsecurity/megalinter/issues/9651)
     - The new zizmor audit **`self-repository`** reports each `uses: ./...` and recommends `uses: $/...` instead. **actionlint** does not support `$/` yet ([rhysd/actionlint#711](https://github.com/rhysd/actionlint/issues/711)): if you run both linters, keep `./` and disable the audit in your `zizmor.yml` with `rules: { self-repository: { disable: true } }`
+  - **golangci-lint** (`GO_GOLANGCI_LINT`): when `go.mod` is not at the root of the repository, the log now **says that no Go module was found** and how to solve it, instead of ending with 1 error and no visible cause. See [#9764](https://github.com/oxsecurity/megalinter/issues/9764)
 
 - Reporters
 

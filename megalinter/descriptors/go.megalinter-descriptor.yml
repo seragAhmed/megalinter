@@ -115,6 +115,16 @@ linters:
           Resolutions:
             - Run `go build ./...` locally; fix the underlying compilation errors first.
             - Ensure all required packages are in `go.mod` and the module cache is reachable.
+      - identifier: GO_GOLANGCI_LINT_ERROR_NO_GO_MODULE
+        regex: "(directory prefix [^\\n]* does not contain (main module|modules listed in go\\.work) or (its|their) selected dependencies|context loading failed: no go files to analyze)"
+        message: |-
+          golangci-lint found no Go package to analyze, so no Go file was checked. This is a project layout issue, not a lint finding.
+          MegaLinter runs golangci-lint at the root of the repository, and Go only loads the packages of the module declared there: this happens when `go.mod` is in a subfolder.
+          Resolutions:
+            - Put `go.mod` at the root of the repository.
+            - Or declare the modules of the subfolders in a `go.work` file at the root (`go work init ./my-module`), and send their packages to golangci-lint in your .mega-linter.yml (the arguments alone are not enough, Go needs `go.work` to find the modules):
+                GO_GOLANGCI_LINT_ARGUMENTS:
+                  - ./my-module/...
       - identifier: GO_GOLANGCI_LINT_ERROR_OUT_OF_MEMORY
         regex: "(runtime: out of memory|fatal error: runtime: out of memory|signal: killed)"
         message: |-

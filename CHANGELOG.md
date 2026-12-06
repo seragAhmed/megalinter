@@ -225,6 +225,7 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
     - Above it, they lint **the files that fit** and show ⚠️: the console, the linter log and the report tips say how many were skipped, and `<LINTER_KEY>-files-not-linted.txt` lists them
   - An absolute **`LINTER_RULES_PATH`** (example: `/rules`) is used as is: a folder with the same name in the linted repository no longer replaces it (#9606)
   - **Spaces around the elements** of comma-separated variables are now ignored: `ENABLE_LINTERS: "BASH_SHELLCHECK, BASH_SHFMT"` (or a YAML folded scalar `>-`) enables both linters, instead of silently skipping `BASH_SHFMT`. Fixes [#9605](https://github.com/oxsecurity/megalinter/issues/9605)
+  - **osv-scanner** (`REPOSITORY_OSV_SCANNER`) now skips the **excluded directories at any nesting level**, not only at the root of your repository: `ADDITIONAL_EXCLUDED_DIRECTORIES: [start-states]` also excludes `scripts/start-states`. Fixes [#9758](https://github.com/oxsecurity/megalinter/issues/9758)
   - **SSH mode** (`MEGALINTER_SSH=true`) run as a non-root user no longer logs `Unsupported option UsePAM` when the SSH server starts. Fixes [#9578](https://github.com/oxsecurity/megalinter/issues/9578)
   - **ENABLE_LINTERS** and **DISABLE_LINTERS** now log a **warning** (and show it in the tips of the reports) for names that match no linter, such as a misspelled linter key
   - The **guidance for known linter errors** (such as `[PYTHON_TY_ERROR_IMPORT_NOT_FOUND]`) is now displayed only inside the section of its linter in the console log, instead of also out of context before the first linter
@@ -234,7 +235,6 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - Native mode: the **Salesforce Code Analyzer** linters (`SALESFORCE_CODE_ANALYZER_*`) can be installed again, with **@salesforce/cli 2.161.16**: the dependencies of 2.160.6 were rejected by `npm ci`
   - **zizmor** is upgraded to **1.33.1**: workflows that call a reusable workflow of the same repository with the **`uses: $/...`** syntax no longer stop the whole zizmor audit with `fatal: no audit was performed`. Fixes [#9651](https://github.com/oxsecurity/megalinter/issues/9651)
     - The new zizmor audit **`self-repository`** reports each `uses: ./...` and recommends `uses: $/...` instead. **actionlint** does not support `$/` yet ([rhysd/actionlint#711](https://github.com/rhysd/actionlint/issues/711)): if you run both linters, keep `./` and disable the audit in your `zizmor.yml` with `rules: { self-repository: { disable: true } }`
-  - **osv-scanner** (`REPOSITORY_OSV_SCANNER`) now skips the **excluded directories at any nesting level**, not only at the root of your repository: `ADDITIONAL_EXCLUDED_DIRECTORIES: [start-states]` also excludes `scripts/start-states`. Fixes [#9758](https://github.com/oxsecurity/megalinter/issues/9758)
 
 - Reporters
 

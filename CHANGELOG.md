@@ -234,6 +234,7 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - Native mode: the **Salesforce Code Analyzer** linters (`SALESFORCE_CODE_ANALYZER_*`) can be installed again, with **@salesforce/cli 2.161.16**: the dependencies of 2.160.6 were rejected by `npm ci`
   - **zizmor** is upgraded to **1.33.1**: workflows that call a reusable workflow of the same repository with the **`uses: $/...`** syntax no longer stop the whole zizmor audit with `fatal: no audit was performed`. Fixes [#9651](https://github.com/oxsecurity/megalinter/issues/9651)
     - The new zizmor audit **`self-repository`** reports each `uses: ./...` and recommends `uses: $/...` instead. **actionlint** does not support `$/` yet ([rhysd/actionlint#711](https://github.com/rhysd/actionlint/issues/711)): if you run both linters, keep `./` and disable the audit in your `zizmor.yml` with `rules: { self-repository: { disable: true } }`
+  - **osv-scanner** (`REPOSITORY_OSV_SCANNER`) now skips the **excluded directories at any nesting level**, not only at the root of your repository: `ADDITIONAL_EXCLUDED_DIRECTORIES: [start-states]` also excludes `scripts/start-states`. Fixes [#9758](https://github.com/oxsecurity/megalinter/issues/9758)
 
 - Reporters
 
@@ -370,6 +371,8 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - **zizmor** is installed from its PyPI wheels (`musllinux`) instead of being compiled with `cargo` on Alpine: zizmor 1.29+ needs Rust 1.97, newer than the one of Alpine 3.24, and the wheels also drop the Rust build stage from the images
     - The renovate-managed version is now `PIP_ZIZMOR_VERSION` (datasource `pypi`), shared by the Docker image and native mode, whose minimum Python becomes 3.11 like zizmor 1.33.1
   - `native_lock.py` raises the Python floor of a pip lock to the `Requires-Python` of its pinned packages (PyPI JSON API) and records it as `python_requires` in the lock, which the native installer uses instead of the descriptor floor. A warning asks to update the descriptor `requires`
+  - `REPOSITORY_OSV_SCANNER` forwards the excluded directories with `{{DIR_PATH}}`: osv-scanner reads a bare `--experimental-exclude` value as a path from its working directory, and its `g:**/name/**` glob does not skip the files directly inside the directory (#9758)
+    - New nested `.wireit` poison fixture, and the root one pins the vulnerable `django==1.2` again: a dependency update had replaced it with a version without known vulnerability, so it no longer guarded the forwarding
 
 - CI
 

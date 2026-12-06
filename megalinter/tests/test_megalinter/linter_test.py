@@ -645,6 +645,39 @@ class LinterTest(unittest.TestCase):
         self.assertIn("./infrastructure/cdk.out", args)
         self.assertIn("./cdk.out", args)
 
+    def test_osv_scanner_receives_nested_excluded_directory_paths(self):
+        # osv-scanner reads a bare --experimental-exclude value as a path from its
+        # working directory: a directory name skips the root-level one only, so
+        # each nested excluded directory must be sent with its path (issue #9758)
+        with tempfile.TemporaryDirectory() as workspace:
+            for directory in (".wireit", os.path.join("infrastructure", ".wireit")):
+                os.makedirs(os.path.join(workspace, directory))
+            request_id = str(uuid.uuid4())
+            config.init_config(request_id, None, {})
+            self.addCleanup(config.delete, request_id)
+            linter = linter_factory.build_linter(
+                "REPOSITORY",
+                "osv-scanner",
+                {
+                    "request_id": request_id,
+                    "default_linter_activation": True,
+                    "workspace": workspace,
+                    "linter_rules_path": os.path.join(workspace, ".github", "linters"),
+                    "default_rules_location": str(
+                        Path(utilstest.get_root_dir()) / "TEMPLATES"
+                    ),
+                    "report_folder": os.path.join(workspace, "megalinter-reports"),
+                },
+            )
+            command = linter.build_lint_command()
+        excluded = [
+            command[index + 1]
+            for index, arg in enumerate(command)
+            if arg == "--experimental-exclude"
+        ]
+        self.assertIn(".wireit", excluded)
+        self.assertIn("infrastructure/.wireit", excluded)
+
     def test_replace_vars_with_default_variables(self):
         linter = Linter.__new__(Linter)
         linter.sarif_output_file = "test_sarif_output_file"

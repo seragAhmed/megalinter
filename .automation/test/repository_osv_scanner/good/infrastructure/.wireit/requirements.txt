@@ -1,0 +1,5 @@
+# Deliberately failing fixture inside a NESTED .wireit, a default excluded
+# directory: the project lint mode success test passes only if excluded
+# directories are forwarded with their path, not only when they exist at the
+# workspace root (see MegaLinter issue #9758).
+django==1.2

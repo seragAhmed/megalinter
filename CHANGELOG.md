@@ -234,6 +234,10 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - Native mode: the **Salesforce Code Analyzer** linters (`SALESFORCE_CODE_ANALYZER_*`) can be installed again, with **@salesforce/cli 2.161.16**: the dependencies of 2.160.6 were rejected by `npm ci`
   - **zizmor** is upgraded to **1.33.1**: workflows that call a reusable workflow of the same repository with the **`uses: $/...`** syntax no longer stop the whole zizmor audit with `fatal: no audit was performed`. Fixes [#9651](https://github.com/oxsecurity/megalinter/issues/9651)
     - The new zizmor audit **`self-repository`** reports each `uses: ./...` and recommends `uses: $/...` instead. **actionlint** does not support `$/` yet ([rhysd/actionlint#711](https://github.com/rhysd/actionlint/issues/711)): if you run both linters, keep `./` and disable the audit in your `zizmor.yml` with `rules: { self-repository: { disable: true } }`
+  - **`<LINTER_KEY>_DISABLE_ERRORS_IF_LESS_THAN`** is no longer described as a maximum number of errors allowed: with `3`, 2 errors pass and 3 errors fail. The behavior does not change. Fixes [#9777](https://github.com/oxsecurity/megalinter/issues/9777)
+    - To accept today's errors, set it to the **current count plus one**
+    - The console line of the linter says `(fewer than 3 allowed)` instead of `(max 3 allowed)`
+    - The linter documentation pages and the configuration schema use the same wording
 
 - Reporters
 

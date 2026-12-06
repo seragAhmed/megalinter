@@ -2112,9 +2112,9 @@ def build_linter_doc_body(linter, plugin=None):
                     "description": (
                         f"{linter.name}: "
                         f"If the number of errors found is less than this value, {linter.name} doesn't "
-                        "make MegaLinter fail"
+                        "make MegaLinter fail (set it to the current count + 1 to accept today's errors)"
                     ),
-                    "title": f"{title_prefix}{linter.name}: Maximum number of errors allowed",
+                    "title": f"{title_prefix}{linter.name}: Disable errors if fewer than this number",
                 },
             ],
             [
@@ -2209,7 +2209,8 @@ def build_linter_doc_body(linter, plugin=None):
     linter_doc_md += [
         f"| {linter.name}_DISABLE_ERRORS | Run linter but consider errors as warnings |"
         f" `{default_disable_errors}` |",
-        f"| {linter.name}_DISABLE_ERRORS_IF_LESS_THAN | Maximum number of errors allowed |"
+        f"| {linter.name}_DISABLE_ERRORS_IF_LESS_THAN | Errors stop blocking when there are "
+        "fewer than this number (set it to the current count + 1 to accept today's errors) |"
         f" `0` |",
         f"| {linter.name}_TIMEOUT_SECONDS | Maximum duration in seconds of the linter run, "
         "after which the linter process and its child processes are killed and reported "

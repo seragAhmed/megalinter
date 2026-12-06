@@ -1374,9 +1374,12 @@ def generate_descriptor_documentation(descriptor):
 def generate_flavor_documentation(flavor_id, flavor, linters_tables_md):
     flavor_github_action = f"{ML_REPO}/flavors/{flavor_id}@{VERSION_V}"
     flavor_docker_image = f"{ML_DOCKER_IMAGE_WITH_HOST}-{flavor_id}:{VERSION_V}"
-    flavor_docker_image_dockerhub = (
-        f"docker.io/{ML_DOCKER_IMAGE}-{flavor_id}:{VERSION_V}"
-    )
+    # Docker Hub mirroring is disabled: MegaLinter is published to ghcr.io only
+    # and Docker Hub is frozen at v9.4.0 (see docs/install-version.md).
+    # Restore these lines and the "Docker Hub" one below when it is back.
+    # flavor_docker_image_dockerhub = (
+    #     f"docker.io/{ML_DOCKER_IMAGE}-{flavor_id}:{VERSION_V}"
+    # )
     docker_image_badge = (
         f"![Docker Image Size (tag)]({BASE_SHIELD_IMAGE_LINK}/"
         f"{ML_DOCKER_IMAGE}-{flavor_id}/{VERSION_V})"
@@ -1406,7 +1409,7 @@ def generate_flavor_documentation(flavor_id, flavor, linters_tables_md):
         "- Docker images:",
         "",
         f"  - GitHub Packages: **{flavor_docker_image}**",
-        f"  - Docker Hub: **{flavor_docker_image_dockerhub}**",
+        # f"  - Docker Hub: **{flavor_docker_image_dockerhub}**",
         "",
         f"- [mega-linter-runner]({MKDOCS_URL_ROOT}/mega-linter-runner/): `mega-linter-runner --flavor {flavor_id}`",
         "",

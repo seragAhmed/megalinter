@@ -270,6 +270,7 @@ Note: Can be used with `oxsecurity/megalinter@beta` in your GitHub Action mega-l
   - Each **linter page** explains how to fix its errors with your coding agent, and whether it is fast enough to run in the agent loop without Docker
   - Add the [GNU Awk (`gawk`) plugin](https://github.com/wesley-dean/mega-linter-plugin-gawk) to the external plugins catalog.
   - Mark the `repolinter` plugin as deprecated in the external plugins catalog.
+  - The **flavor pages** no longer list a **Docker Hub** image: MegaLinter images are published to `ghcr.io` only, and Docker Hub is frozen at v9.4.0, see [Docker registry change](https://megalinter.io/latest/install-version/). Fixes [#9752](https://github.com/oxsecurity/megalinter/issues/9752)
 
 - mega-linter-runner
 
